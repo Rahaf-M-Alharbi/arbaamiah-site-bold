@@ -72,6 +72,7 @@
  },
  {
   "slug": "digi-hub",
+  "kinds": ["design", "write"],
   "name": "ديجي هوب",
   "name_en": "Digi Hub",
   "category": "تصميم",
@@ -97,6 +98,7 @@
  },
  {
   "slug": "lawyer-designs",
+  "kinds": ["design", "write"],
   "name": "المحامي محمد الخمعلي",
   "name_en": "Legal Designs",
   "category": "تصميم",
@@ -114,6 +116,7 @@
  },
  {
   "slug": "zaheed",
+  "kinds": ["design", "write"],
   "name": "زهيد",
   "name_en": "Zaheed",
   "category": "تصميم وفيديو",
@@ -172,6 +175,7 @@
  },
  {
   "slug": "strategy-2",
+  "kinds": ["strategy", "write"],
   "cover_img": "assets/projects/covers/strategy-2.webp",
   "name": "استراتيجية محتوى متجر سكب",
   "category": "الاستراتيجية وتحليل الحسابات",
@@ -182,6 +186,7 @@
  },
  {
   "slug": "strategy-4",
+  "kinds": ["strategy", "write"],
   "name": "مجمع القارة الطبي",
   "category": "الاستراتيجية وتحليل الحسابات",
   "group": "الاستراتيجية وتحليل الحسابات",
@@ -191,6 +196,7 @@
  },
  {
   "slug": "collage-1",
+  "kinds": ["video", "write"],
   "cover_img": "assets/projects/covers/collage-1.webp",
   "name": "كولاج شقردي",
   "category": "مقاطع الكولاج",
@@ -201,6 +207,7 @@
  },
  {
   "slug": "collage-2",
+  "kinds": ["video", "write"],
   "cover_img": "assets/projects/covers/collage-2.webp",
   "name": "كولاج نسق",
   "category": "مقاطع الكولاج",
@@ -211,6 +218,7 @@
  },
  {
   "slug": "collage-3",
+  "kinds": ["video", "write"],
   "cover_img": "assets/projects/covers/collage-3.webp",
   "name": "مقطع آبل وسامسونج",
   "category": "مقاطع الكولاج",
@@ -231,6 +239,7 @@
  },
  {
   "slug": "ugc-clean-up",
+  "kinds": ["video", "write"],
   "name": "كلين اب",
   "category": "UGC",
   "group": "محتوى UGC",
@@ -243,6 +252,7 @@
  },
  {
   "slug": "ugc-sara-nasq",
+  "kinds": ["video", "write"],
   "name": "عسل الطيبات UGC",
   "name_en": "Asal Al-Tayyibat UGC",
   "category": "UGC",
@@ -275,6 +285,7 @@
  },
  {
   "slug": "ugc-green-gum",
+  "kinds": ["video", "write"],
   "name": "علك برنر",
   "category": "UGC",
   "group": "محتوى UGC",
@@ -305,7 +316,7 @@
   "category": "كتابة محتوى",
   "group": "كتابة المحتوى",
   "kinds": [
-   "video"
+   "video", "write"
   ],
   "placeholder": true,
   "about": "مقاطع قصيرة كتبنا محتواها لنسق عن التسويق وصناعة المحتوى: الخصوصية في التسويق، وصوت العلامة التجارية، ولغة المحتوى، واختيار المنتج للسوق المناسب، وسبب ذهاب العملاء إلى المنافسين.",
@@ -326,7 +337,7 @@
   "category": "كتابة محتوى",
   "group": "كتابة المحتوى",
   "kinds": [
-   "video"
+   "video", "write"
   ],
   "tags": [
    "فيديو"
