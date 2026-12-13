@@ -1,5 +1,17 @@
 [
  {
+  "slug": "arbaamiah",
+  "name": "محتوى أربعمية",
+  "name_en": "Arbaamiah",
+  "category": "تصميم وكتابة محتوى",
+  "folder": "arbaamiah",
+  "cover_img": "assets/projects/arbaamiah/05-640.webp",
+  "kinds": ["design", "write"],
+  "tags": ["تصميم", "كتابة محتوى"],
+  "about": "تصاميم صنعناها لعلامتنا أربعمية: منشورات وقصص للأيام العالمية والمناسبات الوطنية، ويوم الجمعة، وكلمات سعودية، ونصائح في التسويق وصناعة المحتوى.",
+  "group": "السوشل ميديا والتصاميم"
+ },
+ {
   "slug": "bunar",
   "name": "بنار",
   "name_en": "Bunar",

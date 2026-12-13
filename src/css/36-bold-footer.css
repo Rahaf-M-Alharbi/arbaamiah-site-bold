@@ -18,6 +18,8 @@
 .ft .ft-r a:hover{background:var(--cream);color:var(--wine)}
 @media (max-width:900px){.ft-top{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.ft-cta{--btn-sh:var(--shadow-5);border-width:3px}.ft-cols{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* phone: a column left alone on the last row takes the full width, so the four contact icons stay on one line */
+@media (max-width:640px){.ft-cols .ft-col:last-child:nth-child(odd){grid-column:1/-1}}
 @media (prefers-reduced-motion:reduce){.ft-col a{transition:none}}
 .ft-col .ft-ic{display:flex;flex-wrap:wrap;gap:var(--space-10)}
 .ft-col .ft-ic a{display:grid;place-items:center;width:44px;height:44px;padding:0;margin:0;border-color:var(--cream)}
@@ -72,3 +74,17 @@
 .ft .ft-lic{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:var(--space-16) clamp(28px,3.6vw,60px);justify-items:start;max-width:1220px;margin:clamp(60px,9vh,100px) auto 0}.ft .ft-lic+.ft-r{margin-top:var(--space-16)}
 .ft .ft-loc{font:500 var(--fs-14)/1.8 var(--f-body)}
 .ft .ft-loc{display:flex;align-items:flex-start;gap:var(--space-10)}.ft .ft-loc svg{width:22px;height:22px;flex:none;margin-top:2px}
+/* quieter bottom: small licence row between two hairlines, then copyright, suits and links on one line */
+.ft .ft-lic{display:flex;flex-wrap:wrap;justify-content:space-between;gap:var(--space-16) var(--space-28);width:100%;margin-block:clamp(56px,8vh,88px) 0;margin-inline:auto;padding-block:24px;border-block:1px solid rgba(var(--cream-rgb),.18)}
+.ft .ft-cr{gap:var(--space-10)}
+.ft .ft-cr img{height:28px}
+.ft .ft-cr-t{flex-direction:row;align-items:baseline;gap:var(--space-8);font-size:var(--fs-12);opacity:.75}
+.ft .ft-cr-t bdi{font-size:var(--fs-12);letter-spacing:0}
+.ft .ft-lic+.ft-r{margin-top:0;padding-top:24px;border-top:0;font-size:var(--fs-13)}
+.ft .ft-s{font-size:var(--fs-13);opacity:.6}
+@media (min-width:801px){.ft .ft-r{display:flex;flex-wrap:nowrap;justify-content:space-between;align-items:center}.ft .ft-r>.ft-s{order:0}}
+@media (max-width:640px){.ft .ft-lic{flex-direction:column;align-items:flex-start;gap:var(--space-12)}}
+/* quieter address and name; on narrow windows the contact column takes its own row so the street stays on one line */
+.ft .ft-loc{font-size:var(--fs-13);font-weight:400;line-height:2;opacity:.8}
+.ft .ft-loc svg{width:18px;height:18px;margin-top:4px}
+@media (max-width:900px){.ft-cols .ft-col:last-child{grid-column:1/-1}}

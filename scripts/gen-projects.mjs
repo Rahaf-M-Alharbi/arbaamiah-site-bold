@@ -59,10 +59,12 @@ const isFolder = (u) => /\/folders\//.test(u);
 const driveEmbed = (u) => (isFolder(u) ? `https://drive.google.com/embeddedfolderview?id=${driveId(u)}#grid` : /docs\.google\.com\/document/.test(u) ? `https://docs.google.com/document/d/${driveId(u)}/preview` : `https://drive.google.com/file/d/${driveId(u)}/preview`);
 /* Drive player loads only on click: a thumbnail and a play button until then, so the page stays light */
 const facade = (u, title, w = 640, extra = "", attrs = "") => `<a class="pj-embed pj-facade${extra}"${attrs} href="${esc(u)}" data-embed="${driveEmbed(u)}" data-title="${esc(title)}" aria-label="تشغيل: ${esc(title)}"><img src="https://drive.google.com/thumbnail?id=${driveId(u)}&amp;sz=w${w}" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"><span class="pj-play" aria-hidden="true">▶</span></a>`;
+/* a card shows one pill per tag, or the category when the project has no tags */
+const pills = (p) => (p.tags ? `<span class="pj-tg">${p.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</span>` : `<i>${esc(p.category)}</i>`);
 const card = (p, i) => {
   const c = cover(p);
-  if (!c) return `<a class="pj-card" href="project-${p.slug}.html"><span class="pj-img pj-ph"><b>♦︎</b><img src="https://drive.google.com/thumbnail?id=${driveId(p.drive || (p.embeds || [])[0] || p.media[0].items[0].url)}&amp;sz=w640" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="pj-meta"><b>${esc(p.name)}</b><i>${esc(p.category)}</i></span></a>`;
-  return `<a class="pj-card" href="project-${p.slug}.html"><span class="pj-img"><img src="${c.src}" width="${c.w}" height="${c.h}" alt="" loading="lazy" decoding="async"></span><span class="pj-meta"><b>${esc(p.name)}</b><i>${esc(p.category)}</i></span></a>`;
+  if (!c) return `<a class="pj-card" href="project-${p.slug}.html"><span class="pj-img pj-ph"><b>♦︎</b><img src="https://drive.google.com/thumbnail?id=${driveId(p.drive || (p.embeds || [])[0] || p.media[0].items[0].url)}&amp;sz=w640" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="pj-meta"><b>${esc(p.name)}</b>${pills(p)}</span></a>`;
+  return `<a class="pj-card" href="project-${p.slug}.html"><span class="pj-img"><img src="${c.src}" width="${c.w}" height="${c.h}" alt="" loading="lazy" decoding="async"></span><span class="pj-meta"><b>${esc(p.name)}</b>${pills(p)}</span></a>`;
 };
 
 const page = (title, body, current = true) => `${heads.replace("@@TITLE@@", esc(title))}${css}
@@ -153,8 +155,8 @@ projects.forEach((p, i) => {
 });
 
 /* all projects: one grid, filtered by what a project contains (a mixed project shows under each kind it has) */
-const kindOf = { "الهويات البصرية": ["design"], "الملفات التعريفية": ["design"], "السوشل ميديا والتصاميم": ["design"], "الإنفوجرافيك": ["design"], "المتاجر الإلكترونية": ["design"], "الحملات الإعلانية": ["strategy"], "الاستراتيجية وتحليل الحسابات": ["strategy"], "مقاطع الكولاج": ["video"], "التعليق الصوتي": ["voice"], "محتوى UGC": ["video"], "كتابة المحتوى": ["write"] };
-const kinds = [["design", "تصميم وهوية"], ["video", "فيديو"], ["voice", "تعليق صوتي"], ["write", "كتابة"], ["strategy", "استراتيجية وحملات"]];
+const kindOf = { "الهويات البصرية": ["design"], "الملفات التعريفية": ["design"], "السوشل ميديا والتصاميم": ["design"], "الإنفوجرافيك": ["design"], "المتاجر الإلكترونية": ["design"], "الحملات الإعلانية": ["ads"], "الاستراتيجية وتحليل الحسابات": ["strategy"], "مقاطع الكولاج": ["video"], "التعليق الصوتي": ["voice"], "محتوى UGC": ["video"], "كتابة المحتوى": ["write"] };
+const kinds = [["design", "تصميم وهوية"], ["video", "فيديو"], ["voice", "تعليق صوتي"], ["write", "كتابة محتوى"], ["strategy", "استراتيجية"], ["ads", "حملات إعلانية"]];
 const kindsOf = (p) => [...new Set([...(p.kinds || kindOf[p.group] || []), ...((p.embeds || []).length && !p.embed_ratio ? ["video"] : [])])];
 const cardOf = (p) => card(p).replace('class="pj-card"', `class="pj-card" data-kinds="${kindsOf(p).join(" ")}"`);
 /* slideshow of the best projects (the ones starred with "top") */

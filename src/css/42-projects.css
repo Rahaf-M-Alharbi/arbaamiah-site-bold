@@ -18,6 +18,17 @@
 .pj-meta b{font:700 clamp(17px,1.6vw,22px)/1.2 var(--f-disp)}
 .pj-meta i{font:500 var(--fs-13)/1.2 var(--f-body);font-style:normal;opacity:.75}
 
+/* all-projects page: the picture fills the whole card, name and kind sit on a glass panel */
+.pj-page .pj-cards{gap:clamp(18px,2.4vw,34px)}
+.pj-page .pj-card{position:relative;background:var(--wine);border:var(--border-3);border-radius:var(--radius-16);box-shadow:var(--shadow-6);transition:transform .25s var(--ease-out),box-shadow .25s var(--ease-out)}
+.pj-page .pj-card:hover,.pj-page .pj-card:focus-visible{transform:translate(-3px,-3px);box-shadow:var(--shadow-10)}
+.pj-page .pj-img{clip-path:inset(0 round var(--radius-12))}
+.pj-page .pj-card .pj-meta{position:absolute;inset-inline:0;bottom:0;flex-direction:column;align-items:flex-start;gap:var(--space-12);padding:12px 14px;border-radius:0 0 var(--radius-12) var(--radius-12);background:rgba(var(--wine-950-rgb),.45);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);color:var(--cream)}
+.pj-page .pj-tg{display:flex;flex-wrap:wrap;gap:var(--space-6)}
+.pj-page .pj-meta i{opacity:1;padding:4px 10px;border-radius:var(--radius-pill);background:var(--cream);color:var(--wine)}
+@media (max-width:480px){.pj-page .pj-cards{gap:var(--space-12)}.pj-page .pj-card{box-shadow:var(--shadow-4)}.pj-page .pj-card .pj-meta{padding:8px}}
+@media (prefers-reduced-motion:reduce){.pj-page .pj-card{transition:none}.pj-page .pj-card:hover,.pj-page .pj-card:focus-visible{transform:none}}
+
 /* one project: videos first, then the images in columns that keep each image's own shape */
 .pj-fig{display:block;border-radius:var(--radius-12);overflow:hidden;background:var(--deep)}
 .pj-fig img{display:block;width:100%;height:auto}
