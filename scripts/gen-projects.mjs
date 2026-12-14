@@ -64,7 +64,7 @@ const pills = (p) => (p.tags ? `<span class="pj-tg">${p.tags.map((t) => `<i>${es
 const card = (p, i) => {
   const c = cover(p);
   if (!c) return `<a class="pj-card" href="project-${p.slug}.html"><span class="pj-img pj-ph"><b>♦︎</b><img src="https://drive.google.com/thumbnail?id=${driveId(p.drive || (p.embeds || [])[0] || p.media[0].items[0].url)}&amp;sz=w640" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="pj-meta"><b>${esc(p.name)}</b>${pills(p)}</span></a>`;
-  return `<a class="pj-card" href="project-${p.slug}.html"><span class="pj-img"><img src="${c.src}" width="${c.w}" height="${c.h}" alt="" loading="lazy" decoding="async"></span><span class="pj-meta"><b>${esc(p.name)}</b>${pills(p)}</span></a>`;
+  return `<a class="pj-card" href="project-${p.slug}.html"><span class="pj-img"><img src="${c.src}"${p.video_cover ? ` data-vcover="${p.video_cover}"` : ""} width="${c.w}" height="${c.h}" alt="" loading="lazy" decoding="async"></span><span class="pj-meta"><b>${esc(p.name)}</b>${pills(p)}</span></a>`;
 };
 
 const page = (title, body, current = true) => `${heads.replace("@@TITLE@@", esc(title))}${css}

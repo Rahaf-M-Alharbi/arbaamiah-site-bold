@@ -6,7 +6,11 @@
   "category": "تصميم وكتابة محتوى",
   "folder": "arbaamiah",
   "cover_img": "assets/projects/arbaamiah/05-640.webp",
-  "kinds": ["design", "write"],
+  "video_cover": "assets/projects/covers/arbaamiah-video.webp",
+  "embeds": ["https://drive.google.com/file/d/1fgY1mRt4_ba8RoTjPxDSq-SvTXzfxoyj/view"],
+  "embed_ratio": "9/16",
+  "vid_label": "فيديو",
+  "kinds": ["design", "write", "video"],
   "tags": ["تصميم", "كتابة محتوى"],
   "about": "تصاميم صنعناها لعلامتنا أربعمية: منشورات وقصص للأيام العالمية والمناسبات الوطنية، ويوم الجمعة، وكلمات سعودية، ونصائح في التسويق وصناعة المحتوى.",
   "group": "السوشل ميديا والتصاميم"
@@ -98,6 +102,7 @@
  },
  {
   "slug": "lawyer-designs",
+  "video_cover": "assets/projects/covers/lawyer-designs-video.webp",
   "kinds": ["design", "write"],
   "name": "المحامي محمد الخمعلي",
   "name_en": "Legal Designs",
@@ -116,6 +121,7 @@
  },
  {
   "slug": "zaheed",
+  "video_cover": "assets/projects/covers/zaheed-video.webp",
   "kinds": ["design", "write"],
   "name": "زهيد",
   "name_en": "Zaheed",

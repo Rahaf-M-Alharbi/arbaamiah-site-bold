@@ -280,6 +280,8 @@ try {
       c.querySelectorAll("button").forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
       grid.querySelectorAll(".pj-card").forEach((card) => { card.hidden = b.dataset.k !== "all" && !card.dataset.kinds.split(" ").includes(b.dataset.k); });
       setOrder(b.dataset.k);
+      /* a card with data-vcover shows a frame of its video while the video filter is on */
+      grid.querySelectorAll("img[data-vcover]").forEach((img) => { img.dataset.cover = img.dataset.cover || img.getAttribute("src"); img.src = b.dataset.k === "video" ? img.dataset.vcover : img.dataset.cover; });
     });
   });
 } catch (e) {}
