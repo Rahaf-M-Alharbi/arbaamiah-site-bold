@@ -5,24 +5,22 @@
 .ar-head h1{margin:0;font:700 clamp(36px,6vw,80px)/1.15 var(--f-disp);text-wrap:balance}
 .ar-head p{margin:0;max-width:40ch;font:400 clamp(18px,2vw,26px)/1.7 var(--f-body)}
 
-/* featured: text beside a playing-card cover */
-.ar-feat{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);padding:clamp(18px,3vw,36px);position:relative}
+/* featured and list cards: playing-card corners (.pk-ix) sit on the card itself */
+.ar-feat{display:grid;grid-template-columns:minmax(0,1fr);padding:clamp(60px,6vw,72px) clamp(52px,5vw,64px);position:relative}
 .ar-txt{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--space-16)}
 .ar-txt .tag{margin:0}
 .ar-feat h2{margin:0;font:700 clamp(28px,4vw,54px)/1.3 var(--f-disp);text-wrap:balance}
 .ar-txt p,.ar-card p{margin:0;font:400 clamp(16px,1.5vw,20px)/1.8 var(--f-body)}
 .ar-meta{font:500 var(--fs-14)/1.4 var(--f-body);opacity:.75}
 
-/* cover: .pk.pk--cover (06-playing-card.css); only the size is set here */
-.ar-cover{min-height:240px}
-.ar-card .ar-cover{align-self:stretch;min-height:180px}
-.ar-card .ar-cover b{font-size:96px}
 
 .ar-sub{margin:0 0 var(--space-28);font:700 clamp(26px,3.2vw,42px)/1.3 var(--f-disp)}
 .ar-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:clamp(24px,3vw,40px)}
 .ar-card{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:var(--space-16);padding:clamp(18px,2.4vw,28px)}
-.ar-card .ar-cover{align-self:stretch;min-height:180px}
-.ar-card .ar-cover b{font-size:96px}
+.ar-card>.pk-ix,.ar-feat>.pk-ix{position:absolute;top:18px;left:20px;font:700 var(--fs-24)/1 var(--f-disp);color:var(--wine);text-align:center;direction:ltr}
+.ar-card>.pk-ix i,.ar-feat>.pk-ix i{display:block;font-style:normal;font-size:.9em;margin-top:4px}
+.ar-card>.pk-ix.b,.ar-feat>.pk-ix.b{top:auto;left:auto;bottom:18px;right:20px;transform:rotate(180deg)}
+.ar-card:has(>.pk-ix){padding:clamp(60px,6vw,72px) clamp(52px,5vw,64px)}
 .ar-card .tag{margin:0}
 .ar-card h3{margin:0;font:700 clamp(21px,2.2vw,30px)/1.45 var(--f-disp)}
 /* a card is clickable all over, through its title link */
@@ -36,7 +34,6 @@
 
 @media (max-width:760px){
   .ar-feat{grid-template-columns:minmax(0,1fr);box-shadow:var(--shadow-6)}
-  .ar-feat .ar-cover{order:-1;min-height:190px}
   .ar-card{box-shadow:var(--shadow-6)}
 }
 
