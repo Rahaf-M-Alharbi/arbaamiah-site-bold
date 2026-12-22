@@ -63,8 +63,14 @@ const facade = (u, title, w = 640, extra = "", attrs = "") => `<a class="pj-embe
 const pills = (p) => (p.tags ? `<span class="pj-tg">${p.tags.map((t) => `<i>${esc(t)}</i>`).join("")}</span>` : `<i>${esc(p.category)}</i>`);
 const card = (p, i) => {
   const c = cover(p);
-  if (!c) return `<a class="pj-card" href="project-${p.slug}.html"><span class="pj-img pj-ph"><b>♦︎</b><img src="https://drive.google.com/thumbnail?id=${driveId(p.drive || (p.embeds || [])[0] || p.media[0].items[0].url)}&amp;sz=w640" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()"></span><span class="pj-meta"><b>${esc(p.name)}</b>${pills(p)}</span></a>`;
-  return `<a class="pj-card" href="project-${p.slug}.html"><span class="pj-img"><img src="${c.src}"${p.video_cover ? ` data-vcover="${p.video_cover}"` : ""} width="${c.w}" height="${c.h}" alt="" loading="lazy" decoding="async"></span><span class="pj-meta"><b>${esc(p.name)}</b>${pills(p)}</span></a>`;
+  /* shown over the picture on hover or keyboard focus */
+  /* playing card: an ace in the suit of the project's first kind of work */
+  const suit = { design: "♦︎", video: "♣︎", voice: "♣︎", write: "♥︎", strategy: "♠︎", ads: "♠︎" }[kindsOf(p)[0]] || "♠︎";
+  const ix = (cls) => `<span class="pk-ix${cls}" aria-hidden="true">A<i>${suit}</i></span>`;
+  const corner = `<span class="pj-ix" aria-hidden="true">A<i>${suit}</i></span>`;
+  const more = (p.about ? `<span class="pj-more pk">${ix("")}<b aria-hidden="true">${esc(p.name)}</b><span class="pj-tx">${esc(p.about)}</span><u>شاهد المشروع ←</u>${ix(" b")}</span>` : "");
+  if (!c) return `<a class="pj-card" href="project-${p.slug}.html"><span class="pj-img pj-ph"><b>♦︎</b><img src="https://drive.google.com/thumbnail?id=${driveId(p.drive || (p.embeds || [])[0] || p.media[0].items[0].url)}&amp;sz=w640" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" onerror="this.remove()">${corner}</span><span class="pj-meta"><b>${esc(p.name)}</b>${pills(p)}</span>${more}</a>`;
+  return `<a class="pj-card" href="project-${p.slug}.html"><span class="pj-img"><img src="${c.src}"${p.video_cover ? ` data-vcover="${p.video_cover}"` : ""} width="${c.w}" height="${c.h}" alt="" loading="lazy" decoding="async">${corner}</span><span class="pj-meta"><b>${esc(p.name)}</b>${pills(p)}</span>${more}</a>`;
 };
 
 const page = (title, body, current = true) => `${heads.replace("@@TITLE@@", esc(title))}${css}
